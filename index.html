@@ -1,0 +1,911 @@
+<title>Vial キーコード逆引き — Corne LP</title>
+
+<style>
+  :root {
+    --ground: #E7E9EE;
+    --surface: #FFFFFF;
+    --surface-2: #F1F3F7;
+    --line: #D2D6DF;
+    --line-soft: #E2E5EB;
+    --ink: #16181D;
+    --ink-2: #4A5060;
+    --ink-3: #767D8C;
+    --accent: #B4610A;
+    --accent-bright: #E39B2E;
+    --accent-wash: #FBF1E1;
+    --layer: #0F766E;
+    --layer-wash: #E2F0EE;
+    --danger: #A3301C;
+    --cap-face: #FDFDFE;
+    --cap-side: #C9CDD6;
+    --cap-shadow: rgba(22, 24, 29, .22);
+    --focus: #1C64F2;
+
+    --font-jp: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic Medium", "Yu Gothic", "Noto Sans JP", system-ui, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", "Roboto Mono", Menlo, Consolas, monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #14161B;
+      --surface: #1C1F26;
+      --surface-2: #23272F;
+      --line: #2E333D;
+      --line-soft: #262A32;
+      --ink: #E8EAEF;
+      --ink-2: #A2AAB8;
+      --ink-3: #7A8290;
+      --accent: #F0B054;
+      --accent-bright: #F0B054;
+      --accent-wash: #2C2417;
+      --layer: #5EC8BE;
+      --layer-wash: #17282A;
+      --danger: #E8836C;
+      --cap-face: #2A2E37;
+      --cap-side: #14161B;
+      --cap-shadow: rgba(0, 0, 0, .5);
+      --focus: #7BA4F8;
+    }
+  }
+
+  :root[data-theme="light"] {
+    --ground: #E7E9EE; --surface: #FFFFFF; --surface-2: #F1F3F7;
+    --line: #D2D6DF; --line-soft: #E2E5EB; --ink: #16181D; --ink-2: #4A5060; --ink-3: #767D8C;
+    --accent: #B4610A; --accent-bright: #E39B2E; --accent-wash: #FBF1E1;
+    --layer: #0F766E; --layer-wash: #E2F0EE; --danger: #A3301C;
+    --cap-face: #FDFDFE; --cap-side: #C9CDD6; --cap-shadow: rgba(22,24,29,.22); --focus: #1C64F2;
+  }
+  :root[data-theme="dark"] {
+    --ground: #14161B; --surface: #1C1F26; --surface-2: #23272F;
+    --line: #2E333D; --line-soft: #262A32; --ink: #E8EAEF; --ink-2: #A2AAB8; --ink-3: #7A8290;
+    --accent: #F0B054; --accent-bright: #F0B054; --accent-wash: #2C2417;
+    --layer: #5EC8BE; --layer-wash: #17282A; --danger: #E8836C;
+    --cap-face: #2A2E37; --cap-side: #14161B; --cap-shadow: rgba(0,0,0,.5); --focus: #7BA4F8;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--font-jp);
+    font-size: 15px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px 96px; }
+
+  /* ---------- masthead ---------- */
+  .masthead { padding: 44px 0 24px; }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 14px;
+  }
+  h1 {
+    font-family: var(--font-mono);
+    font-size: clamp(26px, 4.4vw, 40px);
+    line-height: 1.18;
+    letter-spacing: -.01em;
+    font-weight: 600;
+    margin: 0 0 14px;
+    text-wrap: balance;
+  }
+  .lede {
+    margin: 0;
+    max-width: 62ch;
+    color: var(--ink-2);
+    font-size: 15px;
+  }
+
+  /* ---------- controls ---------- */
+  .controls {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: color-mix(in srgb, var(--ground) 92%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+    margin: 28px -20px 0;
+    padding: 14px 20px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .searchrow { display: flex; gap: 10px; align-items: stretch; flex-wrap: wrap; }
+  .searchbox { position: relative; flex: 1 1 320px; }
+  .searchbox input {
+    width: 100%;
+    font-family: var(--font-jp);
+    font-size: 16px;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 11px 40px 11px 14px;
+    outline: none;
+  }
+  .searchbox input:focus-visible { border-color: var(--focus); box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 22%, transparent); }
+  .searchbox input::placeholder { color: var(--ink-3); }
+  .clearbtn {
+    position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+    border: 0; background: transparent; color: var(--ink-3);
+    font-size: 18px; line-height: 1; cursor: pointer; padding: 6px 8px; border-radius: 6px;
+  }
+  .clearbtn:hover { color: var(--ink); }
+
+  .osswitch { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); }
+  .osswitch button {
+    font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em;
+    border: 0; background: transparent; color: var(--ink-2);
+    padding: 0 16px; cursor: pointer;
+  }
+  .osswitch button[aria-pressed="true"] { background: var(--accent); color: var(--surface); }
+  :root[data-theme="dark"] .osswitch button[aria-pressed="true"],
+  .osswitch button[aria-pressed="true"] { color: #FFF; }
+  @media (prefers-color-scheme: dark) { .osswitch button[aria-pressed="true"] { color: #14161B; } }
+  :root[data-theme="dark"] .osswitch button[aria-pressed="true"] { color: #14161B; }
+  :root[data-theme="light"] .osswitch button[aria-pressed="true"] { color: #FFF; }
+
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip {
+    font-family: var(--font-jp); font-size: 13px;
+    border: 1px solid var(--line); background: var(--surface);
+    color: var(--ink-2); border-radius: 999px; padding: 4px 13px; cursor: pointer;
+  }
+  .chip:hover { border-color: var(--ink-3); color: var(--ink); }
+  .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--ground); }
+
+  .count { font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); letter-spacing: .04em; }
+
+  /* ---------- cards ---------- */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .cap {
+    display: block;
+    background: var(--cap-face);
+    border: 1px solid var(--cap-side);
+    border-bottom-width: 3px;
+    border-radius: 6px 6px 8px 8px;
+    box-shadow: 0 2px 0 var(--cap-shadow);
+    padding: 10px 12px 9px;
+    font-family: var(--font-mono);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: .01em;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+  .card.is-layer .cap { color: var(--layer); }
+  .card.is-vial .cap { color: var(--accent); }
+  .card h3 { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.5; }
+  .card p { margin: 0; font-size: 13.5px; color: var(--ink-2); line-height: 1.7; }
+  .card .note {
+    font-size: 12.5px; color: var(--ink-2);
+    background: var(--accent-wash); border-radius: 6px; padding: 7px 10px;
+  }
+  .cardfoot { margin-top: auto; padding-top: 4px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .tab {
+    font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--ink-3); border: 1px solid var(--line); border-radius: 4px; padding: 2px 7px; white-space: nowrap;
+  }
+  .copy {
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em;
+    border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2);
+    border-radius: 5px; padding: 4px 10px; cursor: pointer; white-space: nowrap;
+  }
+  .copy:hover { border-color: var(--accent); color: var(--accent); }
+  .copy.done { border-color: var(--layer); color: var(--layer); }
+
+  .empty {
+    grid-column: 1 / -1;
+    border: 1px dashed var(--line);
+    border-radius: 10px; padding: 40px 20px; text-align: center; color: var(--ink-3);
+  }
+
+  /* ---------- sections ---------- */
+  section { margin-top: 64px; }
+  h2 {
+    font-family: var(--font-mono);
+    font-size: 13px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--ink-3); font-weight: 600;
+    margin: 0 0 6px; padding-bottom: 10px; border-bottom: 1px solid var(--line);
+  }
+  .sublede { margin: 14px 0 22px; color: var(--ink-2); max-width: 66ch; font-size: 14px; }
+  h3.blockhead { font-size: 17px; margin: 0 0 10px; font-weight: 600; }
+
+  .tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 13.5px; }
+  th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+  thead th {
+    font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--ink-3); font-weight: 600; background: var(--surface-2); border-bottom: 1px solid var(--line);
+  }
+  tbody tr:last-child td { border-bottom: 0; }
+  td code, th code, p code, li code {
+    font-family: var(--font-mono); font-size: 12.5px;
+    background: var(--surface-2); border: 1px solid var(--line-soft);
+    border-radius: 4px; padding: 1px 5px; white-space: nowrap;
+  }
+  td.mono { font-family: var(--font-mono); font-weight: 600; color: var(--accent); white-space: nowrap; }
+  td.mono.layer { color: var(--layer); }
+
+  /* ---------- builder ---------- */
+  .builders { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .builder { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+  .builder h3 { margin: 0 0 4px; font-size: 15px; }
+  .builder .hint { margin: 0 0 14px; font-size: 12.5px; color: var(--ink-3); }
+  .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+  .field label { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+  .field input, .field select {
+    font-family: var(--font-mono); font-size: 14px; color: var(--ink);
+    background: var(--surface-2); border: 1px solid var(--line); border-radius: 7px; padding: 8px 10px; outline: none;
+  }
+  .field input:focus-visible, .field select:focus-visible { border-color: var(--focus); box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 20%, transparent); }
+  .modrow { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .modrow button {
+    font-family: var(--font-mono); font-size: 12px;
+    border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2);
+    border-radius: 6px; padding: 6px 11px; cursor: pointer;
+  }
+  .modrow button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #FFF; }
+  @media (prefers-color-scheme: dark) { .modrow button[aria-pressed="true"] { color: #14161B; } }
+  :root[data-theme="dark"] .modrow button[aria-pressed="true"] { color: #14161B; }
+  :root[data-theme="light"] .modrow button[aria-pressed="true"] { color: #FFF; }
+  .out {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: var(--cap-face); border: 1px solid var(--cap-side); border-bottom-width: 3px;
+    border-radius: 6px 6px 8px 8px; padding: 11px 12px;
+  }
+  .out code {
+    font-family: var(--font-mono); font-size: 14px; font-weight: 600; color: var(--ink);
+    background: transparent; border: 0; padding: 0; overflow-wrap: anywhere; white-space: normal;
+  }
+
+  /* ---------- recipes ---------- */
+  .recipes { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+  .recipe { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
+  .recipe h3 { margin: 0 0 8px; font-size: 15.5px; font-weight: 600; }
+  .recipe p { margin: 0 0 10px; font-size: 13.5px; color: var(--ink-2); }
+  .recipe ol { margin: 0; padding-left: 1.25em; font-size: 13.5px; color: var(--ink-2); }
+  .recipe ol li { margin-bottom: 6px; }
+  .recipe ol li::marker { font-family: var(--font-mono); color: var(--accent); font-size: 12px; }
+  .recipe ul { margin: 0; padding-left: 1.1em; font-size: 13.5px; color: var(--ink-2); }
+  .recipe ul li { margin-bottom: 5px; }
+
+  /* ---------- corne map ---------- */
+  .cornewrap { overflow-x: auto; padding: 4px 0 8px; }
+  .corne { display: flex; gap: 28px; justify-content: center; min-width: 620px; }
+  .half { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
+  .half.right { direction: ltr; }
+  .k {
+    width: 58px; height: 42px;
+    background: var(--cap-face); border: 1px solid var(--cap-side); border-bottom-width: 3px;
+    border-radius: 5px 5px 7px 7px;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    font-family: var(--font-mono); font-size: 10px; line-height: 1.25; color: var(--ink-2);
+    padding: 2px;
+  }
+  .k.hl { border-color: var(--accent); color: var(--accent); background: var(--accent-wash); }
+  .k.hl2 { border-color: var(--layer); color: var(--layer); background: var(--layer-wash); }
+  .thumbs { grid-column: 4 / 7; display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: 5px; }
+  .half.right .thumbs { grid-column: 1 / 4; }
+  .maplegend { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-top: 14px; font-size: 12.5px; color: var(--ink-3); }
+  .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: baseline; }
+
+  /* ---------- callout / footer ---------- */
+  .callout {
+    border: 1px solid var(--line); border-left: 3px solid var(--accent);
+    background: var(--surface); border-radius: 0 10px 10px 0; padding: 16px 20px; margin-top: 22px;
+  }
+  .callout h3 { margin: 0 0 6px; font-size: 14.5px; }
+  .callout p { margin: 0 0 8px; font-size: 13.5px; color: var(--ink-2); }
+  .callout p:last-child { margin-bottom: 0; }
+
+  footer {
+    margin-top: 72px; padding-top: 22px; border-top: 1px solid var(--line);
+    font-size: 12.5px; color: var(--ink-3); display: flex; flex-wrap: wrap; gap: 6px 22px;
+  }
+
+  a { color: var(--accent); text-underline-offset: 2px; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  @media (max-width: 560px) {
+    .wrap { padding: 0 14px 72px; }
+    .controls { margin: 24px -14px 0; padding: 12px 14px; }
+  }
+</style>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <p class="eyebrow">Corne LP / 分割キーボード · Vial</p>
+    <h1>やりたいキー入力から、<br>Vial の設定を引く</h1>
+    <p class="lede">Vial の <code>MO(1)</code> や <code>LT</code>、<code>▽</code> といった表記は、慣れるまで何を指しているのか読み取りづらいものです。ここでは「やりたいこと」を日本語で検索すると、指定すべきキーコードと、Vial のどのタブにそれがあるかが出ます。複合キーコードは <strong>Any</strong> 欄に貼り付ければそのまま使えます。</p>
+  </header>
+
+  <div class="controls">
+    <div class="searchrow">
+      <div class="searchbox">
+        <input id="q" type="search" autocomplete="off" placeholder="例）コピー / 長押しでレイヤー / かな / ひとつ前に戻る / マウス" aria-label="やりたいキー入力を検索">
+        <button class="clearbtn" id="clear" type="button" aria-label="検索をクリア">×</button>
+      </div>
+      <div class="osswitch" role="group" aria-label="OS の切り替え">
+        <button type="button" data-os="mac" aria-pressed="true">macOS</button>
+        <button type="button" data-os="win" aria-pressed="false">Windows</button>
+      </div>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="カテゴリで絞り込み"></div>
+    <div class="count" id="count"></div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <section id="builder">
+    <h2>Keycode Builder</h2>
+    <p class="sublede">よく使う複合キーコードは、ここで組み立ててコピーできます。Vial のキーマップ画面でキーを選び、キーコード一覧の <strong>Any</strong>（自由入力欄）に貼り付けてください。</p>
+    <div class="builders">
+
+      <div class="builder">
+        <h3>修飾キー付きの一発キー</h3>
+        <p class="hint">1キーで Ctrl+C や Cmd+Shift+4 を送る</p>
+        <div class="modrow" id="mods" role="group" aria-label="修飾キーを選択"></div>
+        <div class="field">
+          <label for="modbase">ベースになるキー</label>
+          <input id="modbase" type="text" value="KC_C" spellcheck="false">
+        </div>
+        <div class="out"><code id="modout">LGUI(KC_C)</code><button class="copy" data-copy-from="modout" type="button">COPY</button></div>
+      </div>
+
+      <div class="builder">
+        <h3>Mod-Tap（タップ＝文字／長押し＝修飾）</h3>
+        <p class="hint">ホームロウモッドはこれで作ります</p>
+        <div class="field">
+          <label for="mtmod">長押ししたときの修飾キー</label>
+          <select id="mtmod">
+            <option value="LSFT">LSFT — Shift</option>
+            <option value="LCTL">LCTL — Control</option>
+            <option value="LALT">LALT — Alt / Option</option>
+            <option value="LGUI">LGUI — Command / Windows</option>
+            <option value="RSFT">RSFT — 右Shift</option>
+            <option value="RCTL">RCTL — 右Control</option>
+            <option value="RALT">RALT — 右Alt</option>
+            <option value="RGUI">RGUI — 右Command</option>
+            <option value="HYPR">HYPR — Ctrl+Shift+Alt+Cmd</option>
+            <option value="MEH">MEH — Ctrl+Shift+Alt</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="mtkey">タップしたときのキー</label>
+          <input id="mtkey" type="text" value="KC_F" spellcheck="false">
+        </div>
+        <div class="out"><code id="mtout">LSFT_T(KC_F)</code><button class="copy" data-copy-from="mtout" type="button">COPY</button></div>
+      </div>
+
+      <div class="builder">
+        <h3>Layer-Tap（タップ＝文字／長押し＝レイヤー）</h3>
+        <p class="hint">親指のスペース／エンターの定番</p>
+        <div class="field">
+          <label for="ltnum">長押しで開くレイヤー番号</label>
+          <input id="ltnum" type="number" min="0" max="15" value="1">
+        </div>
+        <div class="field">
+          <label for="ltkey">タップしたときのキー</label>
+          <input id="ltkey" type="text" value="KC_SPC" spellcheck="false">
+        </div>
+        <div class="out"><code id="ltout">LT(1,KC_SPC)</code><button class="copy" data-copy-from="ltout" type="button">COPY</button></div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="notation">
+    <h2>Vial の表示の読み方</h2>
+    <p class="sublede">キーマップ上のキーキャップに出ている文字列から逆に引くための表です。「このキー、なんだっけ？」となったときはここを見てください。</p>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr><th>キーに出る表示</th><th>意味</th><th>ふるまい</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">▽ / ▼</td><td>透過（<code>KC_TRNS</code>）</td><td>そのレイヤーでは何も定義せず、下のレイヤーの同じ位置のキーをそのまま使う。レイヤー1以降の未使用キーは基本これ。</td></tr>
+          <tr><td class="mono">✕ / XXXXXXX</td><td>無効（<code>KC_NO</code>）</td><td>押しても何も起きない。透過と違い、下のレイヤーにも落ちない。</td></tr>
+          <tr><td class="mono layer">MO(1)</td><td>Momentary Layer</td><td>押している間だけレイヤー1。離すと戻る。いちばん素直なレイヤーキー。</td></tr>
+          <tr><td class="mono layer">TG(1)</td><td>Toggle Layer</td><td>1回押すとレイヤー1に入りっぱなし。もう1回押すと戻る。</td></tr>
+          <tr><td class="mono layer">TO(1)</td><td>Turn On Layer</td><td>レイヤー1に切り替えて固定。他のレイヤーは全部オフになる。戻るには戻り先の <code>TO(0)</code> が要る。</td></tr>
+          <tr><td class="mono layer">TT(1)</td><td>Tap-Toggle Layer</td><td>長押し中はレイヤー1、素早く5回タップすると固定。MOとTGの合わせ技。</td></tr>
+          <tr><td class="mono layer">DF(1)</td><td>Default Layer</td><td>土台のレイヤーそのものを入れ替える。QWERTY↔Dvorak のような切り替え用。</td></tr>
+          <tr><td class="mono layer">OSL(1)</td><td>One Shot Layer</td><td>押した次の1キーだけレイヤー1。押しっぱなしにしなくていい。</td></tr>
+          <tr><td class="mono layer">LT1(SPC)</td><td><code>LT(1,KC_SPC)</code></td><td>タップでスペース、長押しでレイヤー1。親指キーの定番。</td></tr>
+          <tr><td class="mono">SFT_T(A)</td><td><code>LSFT_T(KC_A)</code></td><td>タップでA、長押しでShift。ホームロウモッドの表記。</td></tr>
+          <tr><td class="mono">OSM(Shift)</td><td>One Shot Modifier</td><td>押した次の1キーだけShiftが効く。押しながら打たなくていい。</td></tr>
+          <tr><td class="mono">LCTL(KC_C)</td><td>修飾キー付きキー</td><td>1キーでCtrl+Cを送る。<code>C(KC_C)</code> と短縮表記されることもある。</td></tr>
+          <tr><td class="mono">TD(0)</td><td>Tap Dance 0番</td><td>タップ回数・長押しで動作が変わる。中身は左メニューの Tap Dance タブで組む。</td></tr>
+          <tr><td class="mono">M0 / M1</td><td>マクロ 0番 / 1番</td><td>中身は左メニューの Macro タブで録音・編集する。</td></tr>
+          <tr><td class="mono">LM(1,Shift)</td><td>Layer + Mod</td><td>押している間、レイヤー1に入りつつShiftも押した扱いになる。</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <h3>Any 欄が最短ルート</h3>
+      <p>Vial のキーコード一覧タブを端から探すより、キーを選んで <strong>Any</strong> に <code>LT(1,KC_SPC)</code> のような文字列を直接打つほうが速く、確実です。このページの COPY ボタンはそのための文字列を出しています。</p>
+      <p>入力後にキーの表示が <code>0x0000</code> のままだったり赤くなる場合は、綴りが違うか、そのファームウェアがそのキーコードを持っていません。</p>
+    </div>
+  </section>
+
+  <section id="layers">
+    <h2>レイヤー関数の使い分け</h2>
+    <p class="sublede">42キーのCorneでは、レイヤーの設計がそのまま使い勝手になります。迷ったら「押している間だけ＝<code>MO</code>」「親指で兼用＝<code>LT</code>」の2つで組み始めるのが安全です。</p>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr><th>用途</th><th>使う関数</th><th>向いている場面</th><th>つまずきやすい点</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>押している間だけ切り替えたい</td><td class="mono layer">MO(n)</td><td>記号レイヤー、数字レイヤー</td><td>押しっぱなしが必要なので、長い入力には向かない</td></tr>
+          <tr><td>単独キーを潰さず兼用したい</td><td class="mono layer">LT(n,kc)</td><td>親指のスペース／エンター／バックスペース</td><td>速く打つとタップとホールドが誤爆する。Vial の QMK Settings で Tapping Term を調整</td></tr>
+          <tr><td>しばらく居座りたい</td><td class="mono layer">TG(n)</td><td>数字テンキー、ゲーム用</td><td>戻り忘れる。戻り先レイヤーにも解除キーを置く</td></tr>
+          <tr><td>完全に切り替えたい</td><td class="mono layer">TO(n)</td><td>モード切替型の運用</td><td>他レイヤーが全部オフになるので、必ず <code>TO(0)</code> を置いておく</td></tr>
+          <tr><td>次の1キーだけ</td><td class="mono layer">OSL(n)</td><td>たまにしか使わない記号やF キー</td><td>次の1キーで自動的に解除されるため、連続入力はできない</td></tr>
+          <tr><td>配列そのものを変えたい</td><td class="mono layer">DF(n)</td><td>QWERTY / かな配列の切り替え</td><td>電源を切ると戻る設定になっている場合がある</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="recipes">
+    <h2>目的別レシピ</h2>
+    <p class="sublede">Corne LP でよく組む設定を、Vial 上の手順として書き下しています。</p>
+    <div class="recipes">
+
+      <div class="recipe">
+        <h3>親指キーを兼用にする</h3>
+        <p>42キーで最初にやる価値が高い設定。親指の3キーを「タップで文字、長押しでレイヤー」にします。</p>
+        <ol>
+          <li>キーマップ画面でレイヤー0の親指キーをクリック</li>
+          <li>キーコード一覧の <strong>Any</strong> に <code>LT(1,KC_SPC)</code> を入力</li>
+          <li>同じ要領で右親指に <code>LT(2,KC_ENT)</code></li>
+          <li>レイヤー1・2を開き、使わないキーは <code>KC_TRNS</code>（▽）のままにしておく</li>
+        </ol>
+      </div>
+
+      <div class="recipe">
+        <h3>ホームロウモッド</h3>
+        <p>ASDF / JKL; に修飾キーを重ねます。小指の移動が減る代わりに、誤爆と相性の問題が出ます。</p>
+        <ol>
+          <li>左手 A→<code>LGUI_T(KC_A)</code>、S→<code>LALT_T(KC_S)</code>、D→<code>LCTL_T(KC_D)</code>、F→<code>LSFT_T(KC_F)</code></li>
+          <li>右手は左右対称に <code>LSFT_T(KC_J)</code> …と置く</li>
+          <li>誤爆するなら QMK Settings の <strong>Tapping Term</strong> を 200ms前後まで上げる</li>
+          <li>それでも荒れる場合は <strong>Permissive Hold</strong> を有効にして様子を見る</li>
+        </ol>
+      </div>
+
+      <div class="recipe">
+        <h3>Tap Dance を作る（1キーに2役以上）</h3>
+        <p>「1回タップでEsc、2回で全角/半角、長押しでCtrl」のような割り当てができます。</p>
+        <ol>
+          <li>左メニューの <strong>Tap Dance</strong> タブを開く</li>
+          <li>空いている番号の行で、On Tap / On Hold / On Double Tap / On Tap + Hold を設定</li>
+          <li>Tapping Term（その行だけの長押し判定時間）を決める</li>
+          <li>キーマップに戻り、対象キーに <code>TD(0)</code> を指定</li>
+        </ol>
+      </div>
+
+      <div class="recipe">
+        <h3>Combo を作る（同時押しで別のキー）</h3>
+        <p>キー数を増やさずに機能を足せます。JとKの同時押しでEsc、といった使い方。</p>
+        <ol>
+          <li>左メニューの <strong>Combos</strong> タブを開く</li>
+          <li>Key 1〜4 に同時押しするキーを入れる（2つでも可）</li>
+          <li>Key Output に出したいキーコードを入れる</li>
+          <li>キーマップ側の変更は不要。誤爆するなら QMK Settings の Combo Term を下げる</li>
+        </ol>
+      </div>
+
+      <div class="recipe">
+        <h3>日本語入力の切り替えを親指に置く</h3>
+        <p>トグル式（Ctrl+Space や 半角/全角）より、「かな」「英数」を左右に分けたほうが確実です。</p>
+        <ul>
+          <li><strong>macOS</strong>：左親指に <code>KC_LNG2</code>（英数）、右親指に <code>KC_LNG1</code>（かな）</li>
+          <li><strong>Windows</strong>：左親指に <code>KC_INT5</code>（無変換）、右親指に <code>KC_INT4</code>（変換）。IME 側で「無変換＝IMEオフ／変換＝IMEオン」に設定しておく</li>
+          <li>OS のキーボード種別が JIS か US かで記号の出方も変わるので、記号がズレたらまずそこを確認</li>
+        </ul>
+      </div>
+
+      <div class="recipe">
+        <h3>書き込みできなくなったときの戻し方</h3>
+        <p>レイヤー0を潰してしまっても、ブートローダーに入れれば復旧できます。</p>
+        <ul>
+          <li>どこかのレイヤーに <code>QK_BOOT</code> を必ず1つ置いておく（古いファームは <code>RESET</code>）</li>
+          <li>キーが押せない状態なら、基板のリセットスイッチを素早く2回押す</li>
+          <li>設定が壊れている疑いがあるときは <code>EE_CLR</code> でEEPROMを初期化</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <h3 class="blockhead" style="margin-top:34px">親指まわりの配置例（Corne 3x6+3）</h3>
+    <div class="cornewrap">
+      <div class="corne">
+        <div class="half">
+          <div class="k">TAB</div><div class="k">Q</div><div class="k">W</div><div class="k">E</div><div class="k">R</div><div class="k">T</div>
+          <div class="k">CTL</div><div class="k hl">GUI_T(A)</div><div class="k hl">ALT_T(S)</div><div class="k hl">CTL_T(D)</div><div class="k hl">SFT_T(F)</div><div class="k">G</div>
+          <div class="k">SFT</div><div class="k">Z</div><div class="k">X</div><div class="k">C</div><div class="k">V</div><div class="k">B</div>
+          <div class="thumbs">
+            <div class="k">GUI</div><div class="k hl2">LT1(SPC)</div><div class="k">LNG2</div>
+          </div>
+        </div>
+        <div class="half right">
+          <div class="k">Y</div><div class="k">U</div><div class="k">I</div><div class="k">O</div><div class="k">P</div><div class="k">BSPC</div>
+          <div class="k">H</div><div class="k hl">SFT_T(J)</div><div class="k hl">CTL_T(K)</div><div class="k hl">ALT_T(L)</div><div class="k hl">GUI_T(;)</div><div class="k">'</div>
+          <div class="k">N</div><div class="k">M</div><div class="k">,</div><div class="k">.</div><div class="k">/</div><div class="k">SFT</div>
+          <div class="thumbs">
+            <div class="k">LNG1</div><div class="k hl2">LT2(ENT)</div><div class="k">ALT</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="maplegend">
+      <span><span class="swatch" style="background:var(--accent)"></span>Mod-Tap（ホームロウモッド）</span>
+      <span><span class="swatch" style="background:var(--layer)"></span>Layer-Tap（親指の兼用キー）</span>
+    </div>
+  </section>
+
+  <footer>
+    <span>キーコード表記は QMK / Vial 準拠</span>
+    <span>Vial のバージョンやファームウェアによっては一部のキーコードが使えないことがあります</span>
+    <span>書き込み前に Save Current Layout でバックアップを</span>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---- data -------------------------------------------------------------
+  // c: keycode (string, or {mac, win}), t: 日本語名, d: 説明, g: カテゴリ, v: Vialタブ, n: 注記, k: 検索用の別名
+  var DATA = [
+    // --- 基本キー ---
+    {c:"KC_ENT", t:"エンター / 改行", d:"Return・Enter。改行と確定。", g:"basic", v:"Basic", k:"enter return かいぎょう りたーん かくてい"},
+    {c:"KC_ESC", t:"エスケープ", d:"Esc。Vim や IME のキャンセルにも。", g:"basic", v:"Basic", k:"esc escape えすけーぷ きゃんせる"},
+    {c:"KC_BSPC", t:"バックスペース", d:"カーソルの手前を1文字消す。", g:"basic", v:"Basic", k:"backspace ばっくすぺーす けす さくじょ 削除"},
+    {c:"KC_DEL", t:"デリート（前方削除）", d:"カーソルの後ろを1文字消す。", g:"basic", v:"Basic", k:"delete でりーと さくじょ 前方削除"},
+    {c:"KC_TAB", t:"タブ", d:"Tab。インデントとフォーカス移動。", g:"basic", v:"Basic", k:"tab たぶ いんでんと"},
+    {c:"KC_SPC", t:"スペース", d:"空白。親指キーの主役。", g:"basic", v:"Basic", k:"space すぺーす くうはく 空白 変換"},
+    {c:"KC_LEFT", t:"←（左矢印）", d:"カーソルを左へ。", g:"basic", v:"Basic", k:"left arrow ひだり やじるし カーソル"},
+    {c:"KC_RGHT", t:"→（右矢印）", d:"カーソルを右へ。RIGHT ではなく RGHT。", g:"basic", v:"Basic", k:"right arrow みぎ やじるし カーソル"},
+    {c:"KC_UP", t:"↑（上矢印）", d:"カーソルを上へ。", g:"basic", v:"Basic", k:"up arrow うえ やじるし カーソル"},
+    {c:"KC_DOWN", t:"↓（下矢印）", d:"カーソルを下へ。", g:"basic", v:"Basic", k:"down arrow した やじるし カーソル"},
+    {c:"KC_HOME", t:"Home（行頭）", d:"行や画面の先頭へ。", g:"basic", v:"Basic", k:"home ほーむ ぎょうとう せんとう"},
+    {c:"KC_END", t:"End（行末）", d:"行や画面の末尾へ。", g:"basic", v:"Basic", k:"end えんど ぎょうまつ まつび"},
+    {c:"KC_PGUP", t:"Page Up", d:"1画面分上へスクロール。", g:"basic", v:"Basic", k:"pageup ぺーじあっぷ すくろーる"},
+    {c:"KC_PGDN", t:"Page Down", d:"1画面分下へスクロール。", g:"basic", v:"Basic", k:"pagedown ぺーじだうん すくろーる"},
+    {c:"KC_F1", t:"ファンクションキー F1〜F12", d:"F2 なら KC_F2。F13 以降もあり。", g:"basic", v:"Basic", k:"function ふぁんくしょん f1 f2 f5 f12 ファンクション"},
+    {c:"KC_CAPS", t:"Caps Lock", d:"英字を大文字固定。Ctrl に置き換える人も多い。", g:"basic", v:"Basic", k:"caps capslock きゃっぷす おおもじ"},
+    {c:"KC_MINS", t:"-（ハイフン）", d:"US配列基準。JIS では位置が異なる。", g:"basic", v:"Basic", k:"hyphen minus はいふん まいなす -"},
+    {c:"KC_EQL", t:"=（イコール）", d:"US配列基準。JIS 認識だと ^ が出る。", g:"basic", v:"Basic", k:"equal いこーる = ^"},
+    {c:"KC_LBRC", t:"[（左角カッコ）", d:"JIS 認識だと @ が出る。", g:"basic", v:"Basic", k:"bracket かっこ [ @"},
+    {c:"KC_RBRC", t:"]（右角カッコ）", d:"JIS 認識だと [ が出る。", g:"basic", v:"Basic", k:"bracket かっこ ] ["},
+    {c:"KC_SCLN", t:";（セミコロン）", d:"ホームポジション右小指。", g:"basic", v:"Basic", k:"semicolon せみころん ;"},
+    {c:"KC_QUOT", t:"'（クォート）", d:"JIS 認識だと : が出る。", g:"basic", v:"Basic", k:"quote くぉーと ' :"},
+    {c:"KC_COMM", t:",（カンマ）", d:"読点の位置。", g:"basic", v:"Basic", k:"comma かんま , 、"},
+    {c:"KC_DOT", t:".（ピリオド）", d:"句点の位置。", g:"basic", v:"Basic", k:"period ぴりおど どっと . 。"},
+    {c:"KC_SLSH", t:"/（スラッシュ）", d:"疑問符は Shift と組み合わせ。", g:"basic", v:"Basic", k:"slash すらっしゅ /"},
+    {c:"KC_BSLS", t:"\\（バックスラッシュ）", d:"JIS 環境では ¥ が出ることがある。", g:"basic", v:"Basic", k:"backslash ばっくすらっしゅ えん ¥"},
+    {c:"KC_PSCR", t:"Print Screen", d:"Windows のスクリーンショット系。", g:"basic", v:"Basic", k:"printscreen ぷりんとすくりーん すくりーんしょっと"},
+    {c:"LSFT(KC_1)", t:"!（記号をShift付きで出す）", d:"記号は Shift + 数字の形で1キーにできる。!は1、@は2…と対応。", g:"basic", v:"Any", n:"記号レイヤーを作るときの基本形。JIS 認識の環境では対応がズレるので実機で確認を。", k:"きごう 記号 びっくり ! shift しふと 感嘆符"},
+
+    // --- 修飾キー ---
+    {c:"KC_LSFT", t:"Shift（左）", d:"押している間だけ Shift。", g:"mod", v:"Basic", k:"shift しふと 大文字"},
+    {c:"KC_LCTL", t:"Control（左）", d:"押している間だけ Ctrl。", g:"mod", v:"Basic", k:"control ctrl こんとろーる"},
+    {c:"KC_LALT", t:"Alt / Option（左）", d:"Mac では Option。", g:"mod", v:"Basic", k:"alt option おぷしょん おると"},
+    {c:"KC_LGUI", t:"Command / Windows（左）", d:"Mac では Command、Windows では Windows キー。", g:"mod", v:"Basic", k:"gui command cmd windows こまんど うぃんどうず すーぱー"},
+    {c:"KC_RSFT", t:"Shift（右）", d:"左右を区別するアプリのために右も用意しておくと安心。", g:"mod", v:"Basic", k:"shift みぎ right しふと"},
+    {c:"KC_RALT", t:"Alt / Option（右）", d:"US配列で AltGr として扱われることがある。", g:"mod", v:"Basic", k:"alt みぎ altgr right"},
+    {c:"OSM(MOD_LSFT)", t:"ワンショットShift", d:"押した「次の1キーだけ」Shift が効く。押しながら打たなくていい。", g:"mod", v:"Any", n:"Ctrl版は MOD_LCTL、Alt版は MOD_LALT、Cmd版は MOD_LGUI に差し替え。", k:"oneshot わんしょっと oneshot shift しふと 一回だけ 押しっぱなし"},
+    {c:"LSFT_T(KC_F)", t:"タップでF・長押しでShift", d:"ホームロウモッドの形。KC_F の部分を置きたい文字に変える。", g:"mod", v:"Any", n:"MT(MOD_LSFT,KC_F) と書いても同じ。誤爆するなら Tapping Term を調整。", k:"modtap ほーむろうもっど homerow mod tap 長押し ながおし 兼用"},
+    {c:"HYPR(KC_A)", t:"Hyper（4修飾同時）", d:"Ctrl+Shift+Alt+Cmd を一度に送る。アプリのショートカット衝突を避けたいときに。", g:"mod", v:"Any", k:"hyper はいぱー 4つ 同時 ショートカット"},
+    {c:"MEH(KC_A)", t:"Meh（3修飾同時）", d:"Ctrl+Shift+Alt を一度に送る。Hyper より衝突しにくい。", g:"mod", v:"Any", k:"meh め 3つ 同時 ショートカット"},
+    {c:"CW_TOGG", t:"Caps Word（単語だけ大文字）", d:"次の単語だけ大文字。スペースや記号で自動解除。CONSTANT のような定数名に便利。", g:"mod", v:"Any", n:"ファームウェア側で Caps Word が有効になっている必要があります。", k:"capsword きゃっぷすわーど 大文字 定数 単語"},
+
+    // --- 日本語入力 ---
+    {c:"KC_LNG1", t:"かな（macOS）", d:"macOS で IME をオンにする。JIS キーボードの「かな」キー相当。", g:"jp", v:"ISO/JIS", n:"Vial では LANG1 と表示されます。KC_LANG1 でも同じ。", k:"かな kana lang1 nihongo 日本語 ime オン 変換"},
+    {c:"KC_LNG2", t:"英数（macOS）", d:"macOS で IME をオフにする。JIS キーボードの「英数」キー相当。", g:"jp", v:"ISO/JIS", n:"Vial では LANG2 と表示されます。KC_LANG2 でも同じ。", k:"えいすう 英数 eisu lang2 ime オフ 半角"},
+    {c:"KC_INT4", t:"変換（Windows）", d:"変換キー。IME のオンに割り当てるのが定番。", g:"jp", v:"ISO/JIS", n:"KC_HENK とも書きます。IME 側で「変換キーでIMEオン」の設定が必要。", k:"へんかん 変換 henkan int4 ime オン windows"},
+    {c:"KC_INT5", t:"無変換（Windows）", d:"無変換キー。IME のオフに割り当てるのが定番。", g:"jp", v:"ISO/JIS", n:"KC_MHEN とも書きます。IME 側で「無変換キーでIMEオフ」の設定が必要。", k:"むへんかん 無変換 muhenkan int5 ime オフ windows"},
+    {c:"KC_GRV", t:"半角/全角（Windows JIS）", d:"Windows の JIS 環境で IME をトグルする。US 認識だと ` が出る。", g:"jp", v:"Basic", k:"はんかくぜんかく 半角全角 zenkaku grave ` きりかえ トグル"},
+    {c:"KC_INT2", t:"カタカナ/ひらがな", d:"JIS キーボードの「カタカナ ひらがな ローマ字」キー。", g:"jp", v:"ISO/JIS", n:"KC_KANA とも書きます。", k:"かたかな ひらがな katakana int2 kana ろーまじ"},
+    {c:"KC_INT1", t:"ろ / _（JIS の右下キー）", d:"JIS 配列の右Shift左にある「ろ」。アンダースコアの元。", g:"jp", v:"ISO/JIS", n:"KC_RO とも書きます。", k:"ろ ro int1 あんだーすこあ _ jis"},
+    {c:"KC_INT3", t:"¥（JIS の円記号）", d:"JIS 配列の ¥ / |。", g:"jp", v:"ISO/JIS", n:"KC_JYEN とも書きます。", k:"えん 円 yen ¥ int3 jyen ぱいぷ |"},
+    {c:{mac:"LCTL(KC_SPC)", win:"LALT(KC_GRV)"}, t:"IME のオン/オフをトグル", d:"1キーで日本語入力を切り替える。切り替わったか目視が必要なので、かな/英数を分けるほうが確実。", g:"jp", v:"Any", k:"ime とぐる 切り替え きりかえ 日本語 入力"},
+
+    // --- レイヤー ---
+    {c:"MO(1)", t:"押している間だけレイヤー1", d:"いちばん基本のレイヤーキー。離すと元のレイヤーに戻る。", g:"layer", v:"Layers", k:"mo momentary れいやー 押している間 ながおし 一時的"},
+    {c:"TG(1)", t:"レイヤー1をトグル", d:"1回押すと入りっぱなし、もう1回押すと戻る。", g:"layer", v:"Layers", k:"tg toggle とぐる れいやー 固定 きりかえ"},
+    {c:"TO(1)", t:"レイヤー1に切り替えて固定", d:"他のレイヤーを全部オフにしてレイヤー1へ。戻るには TO(0) を置く。", g:"layer", v:"Layers", n:"戻り先のレイヤーに必ず TO(0) を置いてください。置き忘れると戻れません。", k:"to layer きりかえ 固定 もーど"},
+    {c:"TT(1)", t:"長押しで一時／連打で固定", d:"長押し中はレイヤー1、素早く5回タップすると固定になる。", g:"layer", v:"Layers", k:"tt taptoggle れんだ 連打 とぐる"},
+    {c:"DF(1)", t:"デフォルトレイヤーを1に", d:"土台のレイヤー自体を入れ替える。配列切り替え用。", g:"layer", v:"Layers", k:"df default でふぉると はいれつ qwerty dvorak"},
+    {c:"OSL(1)", t:"次の1キーだけレイヤー1", d:"押しっぱなし不要。次に押したキーの後で自動的に戻る。", g:"layer", v:"Layers", k:"osl oneshot わんしょっと 一回だけ れいやー"},
+    {c:"LT(1,KC_SPC)", t:"タップでスペース・長押しでレイヤー1", d:"親指キーの定番。1 と KC_SPC を好きな値に変える。", g:"layer", v:"Any", n:"Vial のキー上では LT1(SPC) と表示されます。", k:"lt layertap れいやーたっぷ 親指 おやゆび 兼用 長押し すぺーす"},
+    {c:"LM(1,MOD_LSFT)", t:"レイヤー1＋Shift を同時に", d:"押している間、レイヤー1に入りつつ Shift も押した状態になる。", g:"layer", v:"Any", k:"lm layermod れいやー しふと 同時"},
+    {c:"KC_TRNS", t:"透過（下のレイヤーに任せる）", d:"そのレイヤーでは何もせず、下のレイヤーの同じ位置を使う。Vial では ▽ と表示。", g:"layer", v:"Basic", n:"レイヤー1以降で使わないキーは基本これにします。_______ と書いても同じ。", k:"trns transparent とうか ▽ 透明 したのれいやー"},
+    {c:"KC_NO", t:"無効（何も起きない）", d:"押しても何も送らない。透過と違い、下のレイヤーにも落ちない。", g:"layer", v:"Basic", n:"XXXXXXX と書いても同じ。誤爆を防ぎたい位置に。", k:"no むこう 無効 なにもしない xxxxxxx 封じる"},
+
+    // --- ショートカット ---
+    {c:{mac:"LGUI(KC_C)", win:"LCTL(KC_C)"}, t:"コピー", d:"選択範囲をコピー。", g:"sc", v:"Any", k:"copy こぴー ctrl+c cmd+c"},
+    {c:{mac:"LGUI(KC_V)", win:"LCTL(KC_V)"}, t:"貼り付け", d:"クリップボードから貼る。", g:"sc", v:"Any", k:"paste ぺーすと はりつけ 貼付 ctrl+v"},
+    {c:{mac:"LGUI(KC_X)", win:"LCTL(KC_X)"}, t:"切り取り", d:"選択範囲を切り取る。", g:"sc", v:"Any", k:"cut きりとり 切取 ctrl+x"},
+    {c:{mac:"LGUI(KC_Z)", win:"LCTL(KC_Z)"}, t:"元に戻す（Undo）", d:"直前の操作を取り消す。", g:"sc", v:"Any", k:"undo あんどぅ もとにもどす 取り消し ctrl+z"},
+    {c:{mac:"LSFT(LGUI(KC_Z))", win:"LCTL(KC_Y)"}, t:"やり直す（Redo）", d:"取り消した操作をやり直す。", g:"sc", v:"Any", k:"redo りどぅ やりなおし ctrl+y"},
+    {c:{mac:"LGUI(KC_A)", win:"LCTL(KC_A)"}, t:"すべて選択", d:"全選択。", g:"sc", v:"Any", k:"selectall ぜんせんたく すべて選択 ctrl+a"},
+    {c:{mac:"LGUI(KC_S)", win:"LCTL(KC_S)"}, t:"保存", d:"上書き保存。", g:"sc", v:"Any", k:"save ほぞん 保存 ctrl+s"},
+    {c:{mac:"LGUI(KC_F)", win:"LCTL(KC_F)"}, t:"検索", d:"ページ内・ファイル内検索。", g:"sc", v:"Any", k:"find search けんさく さがす ctrl+f"},
+    {c:{mac:"LGUI(KC_W)", win:"LCTL(KC_W)"}, t:"タブを閉じる", d:"アクティブなタブ／ウィンドウを閉じる。", g:"sc", v:"Any", k:"close とじる タブ ctrl+w"},
+    {c:{mac:"LGUI(KC_T)", win:"LCTL(KC_T)"}, t:"新しいタブ", d:"ブラウザで新規タブ。", g:"sc", v:"Any", k:"newtab あたらしいたぶ 新規 ctrl+t"},
+    {c:{mac:"LGUI(KC_TAB)", win:"LALT(KC_TAB)"}, t:"アプリを切り替える", d:"次のアプリ／ウィンドウへ。", g:"sc", v:"Any", k:"switch きりかえ あぷり alt+tab cmd+tab"},
+    {c:{mac:"LGUI(KC_LBRC)", win:"LALT(KC_LEFT)"}, t:"ひとつ前に戻る（ブラウザ）", d:"戻るボタン相当。", g:"sc", v:"Any", k:"back もどる 戻る ぶらうざ 履歴"},
+    {c:{mac:"LGUI(KC_RBRC)", win:"LALT(KC_RGHT)"}, t:"ひとつ先に進む（ブラウザ）", d:"進むボタン相当。", g:"sc", v:"Any", k:"forward すすむ 進む ぶらうざ 履歴"},
+    {c:{mac:"LSFT(LGUI(KC_4))", win:"LGUI(LSFT(KC_S))"}, t:"範囲スクリーンショット", d:"Mac は範囲選択キャプチャ、Windows は切り取り＆スケッチ。", g:"sc", v:"Any", k:"screenshot すくりーんしょっと きゃぷちゃ 画面 撮影 スクショ"},
+    {c:{mac:"LCTL(LGUI(KC_Q))", win:"LGUI(KC_L)"}, t:"画面をロック", d:"離席時のロック。", g:"sc", v:"Any", k:"lock ろっく 画面 離席 スリープ"},
+    {c:{mac:"LALT(KC_BSPC)", win:"LCTL(KC_BSPC)"}, t:"単語ごと削除", d:"手前の1単語をまとめて消す。", g:"sc", v:"Any", k:"deleteword たんご 単語 削除 まとめて けす"},
+    {c:{mac:"LGUI(KC_LEFT)", win:"KC_HOME"}, t:"行頭へ移動", d:"カーソルを行の先頭へ。", g:"sc", v:"Any", k:"ぎょうとう 行頭 先頭 home 移動"},
+    {c:{mac:"LGUI(KC_RGHT)", win:"KC_END"}, t:"行末へ移動", d:"カーソルを行の末尾へ。", g:"sc", v:"Any", k:"ぎょうまつ 行末 末尾 end 移動"},
+
+    // --- マウス・メディア ---
+    {c:"KC_MS_U", t:"マウスカーソルを上へ", d:"下は KC_MS_D、左は KC_MS_L、右は KC_MS_R。", g:"mouse", v:"App, Media and Mouse", n:"新しいファームでは MS_UP などの名前になっている場合があります。", k:"mouse まうす かーそる 移動 上"},
+    {c:"KC_BTN1", t:"マウス左クリック", d:"右クリックは KC_BTN2、中クリックは KC_BTN3。", g:"mouse", v:"App, Media and Mouse", k:"click くりっく まうす 左 ボタン"},
+    {c:"KC_BTN2", t:"マウス右クリック", d:"コンテキストメニュー。", g:"mouse", v:"App, Media and Mouse", k:"rightclick みぎくりっく 右クリック メニュー"},
+    {c:"KC_WH_D", t:"ホイールを下へスクロール", d:"上は KC_WH_U、左右は KC_WH_L / KC_WH_R。", g:"mouse", v:"App, Media and Mouse", k:"wheel ほいーる すくろーる scroll"},
+    {c:"KC_ACL0", t:"マウスカーソルを低速に", d:"押している間だけ低速。ACL1が中速、ACL2が高速。", g:"mouse", v:"App, Media and Mouse", k:"speed そくど 速度 遅く まうす"},
+    {c:"KC_MPLY", t:"再生 / 一時停止", d:"メディアの再生・停止トグル。", g:"mouse", v:"App, Media and Mouse", k:"play さいせい 一時停止 音楽 めでぃあ"},
+    {c:"KC_MNXT", t:"次の曲へ", d:"前の曲は KC_MPRV。", g:"mouse", v:"App, Media and Mouse", k:"next つぎ 曲 スキップ おんがく"},
+    {c:"KC_VOLU", t:"音量を上げる", d:"下げるのは KC_VOLD。", g:"mouse", v:"App, Media and Mouse", k:"volume おんりょう 音量 あげる ぼりゅーむ"},
+    {c:"KC_MUTE", t:"ミュート", d:"消音のトグル。会議中の相棒。", g:"mouse", v:"App, Media and Mouse", k:"mute みゅーと 消音 むおん"},
+    {c:"KC_BRIU", t:"画面を明るく", d:"暗くするのは KC_BRID。", g:"mouse", v:"App, Media and Mouse", k:"brightness あかるさ 明るさ 輝度 がめん"},
+
+    // --- Vial 機能 ---
+    {c:"TD(0)", t:"タップダンス 0番", d:"タップ回数や長押しで動作が変わるキー。中身は Tap Dance タブで組む。", g:"vial", v:"Tap Dance", n:"先に Tap Dance タブで中身を設定してから、キーマップに TD(0) を置きます。", k:"tapdance たっぷだんす 2回 だぶるたっぷ 連打 1キーに2つ"},
+    {c:"M0", t:"マクロ 0番", d:"定型文やキー操作の連続を1キーで。中身は Macro タブで録音・編集。", g:"vial", v:"Macro", n:"キーコード一覧の Macro タブに M0〜M15 が並びます。文字数の上限に注意。", k:"macro まくろ ていけいぶん 定型文 録音 連続"},
+    {c:"DM_REC1", t:"動的マクロの録音開始（1）", d:"その場でキー操作を記録する。停止は DM_RSTP、再生は DM_PLY1。", g:"vial", v:"Any", n:"ファームウェアで Dynamic Macro が有効な場合のみ使えます。", k:"dynamicmacro どうてきまくろ ろくおん 記録 その場"},
+    {c:"DM_PLY1", t:"動的マクロの再生（1）", d:"DM_REC1 で記録した操作を再生。", g:"vial", v:"Any", k:"dynamicmacro さいせい 再生 まくろ"},
+    {c:"QK_BOOT", t:"ブートローダーに入る（書き込みモード）", d:"ファームウェア書き込み用。必ずどこかのレイヤーに1つ置いておく。", g:"vial", v:"Quantum", n:"古いファームウェアでは RESET という名前です。両方試してみてください。", k:"boot ぶーとろーだー reset りせっと 書き込み ふぁーむうぇあ 復旧"},
+    {c:"EE_CLR", t:"設定を初期化（EEPROM消去）", d:"保存された設定が壊れたときの最終手段。キーマップは書き込み直しになる。", g:"vial", v:"Quantum", n:"実行前に Vial の Save Current Layout でバックアップを取ってください。", k:"eeclr eeprom しょきか 初期化 リセット こわれた"},
+    {c:"—", t:"Combo（同時押しで別のキー）", d:"キーマップではなく左メニューの Combos タブで設定する。キーコードの指定は不要。", g:"vial", v:"Combos", n:"Key 1〜4 に同時押しするキー、Key Output に出したいキーを入れます。", k:"combo こんぼ 同時押し どうじおし 2つ同時"},
+    {c:"—", t:"Key Override（修飾キーの置き換え）", d:"「Shift+1 のときだけ別のキーを出す」といった上書き。Key Overrides タブで設定。", g:"vial", v:"Key Overrides", k:"keyoverride おーばーらいど 上書き shift 置き換え"},
+    {c:"—", t:"Tapping Term（長押し判定の時間）", d:"Mod-Tap や Layer-Tap の誤爆はここで調整。左メニューの QMK Settings タブ。", g:"vial", v:"QMK Settings", n:"標準は 200ms 前後。誤爆するなら上げ、反応が鈍いなら下げます。", k:"tappingterm たっぴんぐたーむ 誤爆 ごばく 長押し 時間 調整 設定"}
+  ];
+
+  var CATS = [
+    {id:"all",   label:"すべて"},
+    {id:"sc",    label:"ショートカット"},
+    {id:"layer", label:"レイヤー"},
+    {id:"mod",   label:"修飾キー・長押し"},
+    {id:"jp",    label:"日本語入力"},
+    {id:"basic", label:"基本キー"},
+    {id:"mouse", label:"マウス・メディア"},
+    {id:"vial",  label:"Vial の機能"}
+  ];
+
+  var state = { q: "", cat: "all", os: "mac" };
+
+  // ---- helpers ----------------------------------------------------------
+  function codeOf(item) {
+    return typeof item.c === "string" ? item.c : item.c[state.os];
+  }
+
+  // カタカナ→ひらがな、全角英数→半角、小文字化
+  function norm(s) {
+    return String(s)
+      .replace(/[ァ-ヶ]/g, function (m) { return String.fromCharCode(m.charCodeAt(0) - 0x60); })
+      .replace(/[！-～]/g, function (m) { return String.fromCharCode(m.charCodeAt(0) - 0xfee0); })
+      .toLowerCase()
+      .replace(/\s+/g, "");
+  }
+
+  function haystack(item) {
+    var codes = typeof item.c === "string" ? item.c : item.c.mac + " " + item.c.win;
+    return norm([codes, item.t, item.d, item.k || "", item.n || "", item.v].join(" "));
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"]/g, function (m) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m];
+    });
+  }
+
+  // ---- render -----------------------------------------------------------
+  var grid = document.getElementById("grid");
+  var count = document.getElementById("count");
+  var chipsEl = document.getElementById("chips");
+
+  CATS.forEach(function (c) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip";
+    b.textContent = c.label;
+    b.dataset.cat = c.id;
+    b.setAttribute("aria-pressed", c.id === "all" ? "true" : "false");
+    chipsEl.appendChild(b);
+  });
+
+  function render() {
+    var q = norm(state.q);
+    var terms = q ? q.split(/[,、・]/).filter(Boolean) : [];
+
+    var list = DATA.filter(function (item) {
+      if (state.cat !== "all" && item.g !== state.cat) return false;
+      if (!terms.length) return true;
+      var h = haystack(item);
+      return terms.some(function (t) { return h.indexOf(t) !== -1; });
+    });
+
+    count.textContent = list.length + " 件" + (state.q ? " / 「" + state.q + "」" : "");
+
+    if (!list.length) {
+      grid.innerHTML = '<div class="empty">該当なし。別の言い方を試してください（例：「消す」→「削除」、「切替」→「レイヤー」）。<br>それでも見つからない組み合わせは、下の Keycode Builder で作れます。</div>';
+      return;
+    }
+
+    grid.innerHTML = list.map(function (item) {
+      var code = codeOf(item);
+      var copyable = code !== "—";
+      var cls = "card" + (item.g === "layer" ? " is-layer" : item.g === "vial" ? " is-vial" : "");
+      return '<article class="' + cls + '">' +
+        '<span class="cap">' + escapeHtml(code) + '</span>' +
+        '<h3>' + escapeHtml(item.t) + '</h3>' +
+        '<p>' + escapeHtml(item.d) + '</p>' +
+        (item.n ? '<p class="note">' + escapeHtml(item.n) + '</p>' : '') +
+        '<div class="cardfoot">' +
+          '<span class="tab">' + escapeHtml(item.v) + '</span>' +
+          (copyable ? '<button class="copy" type="button" data-code="' + escapeHtml(code) + '">COPY</button>' : '') +
+        '</div>' +
+      '</article>';
+    }).join("");
+  }
+
+  // ---- events -----------------------------------------------------------
+  var input = document.getElementById("q");
+  input.addEventListener("input", function () { state.q = input.value.trim(); render(); });
+  document.getElementById("clear").addEventListener("click", function () {
+    input.value = ""; state.q = ""; input.focus(); render();
+  });
+
+  chipsEl.addEventListener("click", function (e) {
+    var b = e.target.closest(".chip");
+    if (!b) return;
+    state.cat = b.dataset.cat;
+    Array.prototype.forEach.call(chipsEl.children, function (c) {
+      c.setAttribute("aria-pressed", c === b ? "true" : "false");
+    });
+    render();
+  });
+
+  document.querySelectorAll(".osswitch button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      state.os = b.dataset.os;
+      document.querySelectorAll(".osswitch button").forEach(function (x) {
+        x.setAttribute("aria-pressed", x === b ? "true" : "false");
+      });
+      buildMod();
+      render();
+    });
+  });
+
+  function flash(btn) {
+    var old = btn.textContent;
+    btn.textContent = "COPIED";
+    btn.classList.add("done");
+    setTimeout(function () { btn.textContent = old; btn.classList.remove("done"); }, 1400);
+  }
+
+  function copyText(text, btn) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { flash(btn); }, function () { fallback(text, btn); });
+    } else {
+      fallback(text, btn);
+    }
+  }
+
+  function fallback(text, btn) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); flash(btn); } catch (err) { /* noop */ }
+    document.body.removeChild(ta);
+  }
+
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest(".copy");
+    if (!btn) return;
+    var text = btn.dataset.code || document.getElementById(btn.dataset.copyFrom).textContent;
+    copyText(text, btn);
+  });
+
+  // ---- builders ---------------------------------------------------------
+  var MODS = [
+    { id: "LCTL", label: "Ctrl" },
+    { id: "LSFT", label: "Shift" },
+    { id: "LALT", label: "Alt/Opt" },
+    { id: "LGUI", label: "Cmd/Win" }
+  ];
+  var modsEl = document.getElementById("mods");
+  var active = { LGUI: true };
+
+  MODS.forEach(function (m) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = m.label;
+    b.dataset.mod = m.id;
+    b.setAttribute("aria-pressed", active[m.id] ? "true" : "false");
+    b.addEventListener("click", function () {
+      active[m.id] = !active[m.id];
+      b.setAttribute("aria-pressed", active[m.id] ? "true" : "false");
+      buildMod();
+    });
+    modsEl.appendChild(b);
+  });
+
+  var modBase = document.getElementById("modbase");
+  var modOut = document.getElementById("modout");
+
+  function buildMod() {
+    var base = (modBase.value || "KC_NO").trim().toUpperCase();
+    if (!/^KC_|^[A-Z]{2,}\(/.test(base)) base = "KC_" + base.replace(/^KC_/, "");
+    var chosen = MODS.filter(function (m) { return active[m.id]; }).map(function (m) { return m.id; });
+    if (!chosen.length) { modOut.textContent = base; return; }
+    var out = base;
+    for (var i = chosen.length - 1; i >= 0; i--) out = chosen[i] + "(" + out + ")";
+    modOut.textContent = out;
+  }
+  modBase.addEventListener("input", buildMod);
+
+  var mtMod = document.getElementById("mtmod");
+  var mtKey = document.getElementById("mtkey");
+  var mtOut = document.getElementById("mtout");
+  function buildMT() {
+    var k = (mtKey.value || "KC_NO").trim().toUpperCase();
+    if (!/^KC_/.test(k)) k = "KC_" + k;
+    mtOut.textContent = mtMod.value + "_T(" + k + ")";
+  }
+  mtMod.addEventListener("change", buildMT);
+  mtKey.addEventListener("input", buildMT);
+
+  var ltNum = document.getElementById("ltnum");
+  var ltKey = document.getElementById("ltkey");
+  var ltOut = document.getElementById("ltout");
+  function buildLT() {
+    var k = (ltKey.value || "KC_NO").trim().toUpperCase();
+    if (!/^KC_/.test(k)) k = "KC_" + k;
+    var n = parseInt(ltNum.value, 10);
+    if (isNaN(n) || n < 0) n = 0;
+    ltOut.textContent = "LT(" + n + "," + k + ")";
+  }
+  ltNum.addEventListener("input", buildLT);
+  ltKey.addEventListener("input", buildLT);
+
+  buildMod(); buildMT(); buildLT(); render();
+})();
+</script>
